@@ -43,23 +43,34 @@ func TestTranscriptKeepsContextAndOmitsImageData(t *testing.T) {
 	}
 }
 
-func TestCursorSendsLongTranscriptOnStdinInAskMode(t *testing.T) {
+func TestCursorPromptBudgetAndAskMode(t *testing.T) {
 	dir := t.TempDir()
 	bin := filepath.Join(dir, "agent")
 	if err := os.WriteFile(bin, []byte(`#!/bin/sh
 set -eu
-[ "$#" -eq 12 ] && [ "$2 $3 $4 $5" = '--mode ask --sandbox enabled' ] || exit 2
-cat > received
+[ "$#" -eq 14 ] && [ "$2 $3 $4 $5 ${13}" = '--mode ask --sandbox enabled --' ] || exit 2
+printf '%s' "${14}" > received
 printf '%s\n' '{"type":"result","subtype":"success","result":"ok"}'
 `), 0700); err != nil {
 		t.Fatal(err)
 	}
-	prompt := "[User]\nfirst message\n" + strings.Repeat("é", 70*1024) + "\n[User]\nlast message"
-	s := &responseStream{stream: sdk.CreateAssistantMessageEventStream(), start: time.Now()}
-	s.run(context.Background(), bin, dir, "auto", prompt)
-	got, err := os.ReadFile(filepath.Join(dir, "received"))
-	if err != nil || string(got) != prompt || s.stream.Result()["stopReason"] != "stop" {
-		t.Fatalf("received %d of %d bytes: %v; result: %v", len(got), len(prompt), err, s.stream.Result())
+	run := func(prompt string) map[string]any {
+		s := &responseStream{stream: sdk.CreateAssistantMessageEventStream(), start: time.Now()}
+		s.run(context.Background(), bin, dir, "auto", prompt)
+		return s.stream.Result()
+	}
+	path := filepath.Join(dir, "received")
+	prompt := strings.Repeat("é", cursorPromptLimit/2)
+	if got := run(prompt + "!"); got["stopReason"] != "error" || !strings.Contains(str(got["errorMessage"]), "/compact") {
+		t.Fatal(got)
+	}
+	if _, err := os.Stat(path); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("over-limit request must not start Cursor: %v", err)
+	}
+	result := run(prompt)
+	got, err := os.ReadFile(path)
+	if err != nil || string(got) != prompt || result["stopReason"] != "stop" {
+		t.Fatalf("received %d of %d bytes: %v; result: %v", len(got), len(prompt), err, result)
 	}
 }
 

@@ -404,13 +404,19 @@ func streamCursor(bin string) sdk.ProviderStreamSimpleFunc {
 	}
 }
 
+// shortcut: keep below Linux's 128 KiB per-argument ceiling until Cursor
+// documents a headless stdin or prompt-file interface.
+const cursorPromptLimit = 112 * 1024
+
 func (s *responseStream) run(ctx context.Context, bin, dir, model, prompt string) {
 	s.stream.Push(map[string]any{"type": "start", "partial": s.message("stop")})
-	// In print mode an omitted positional prompt lets the CLI read all of stdin.
+	if len(prompt) > cursorPromptLimit {
+		s.finish("error", fmt.Sprintf("Cursor context is %d bytes; the CLI prompt limit is %d. Run /compact and retry, or switch providers. No context was sent or dropped.", len(prompt), cursorPromptLimit))
+		return
+	}
 	cmd := command(ctx, bin, "--print", "--mode", "ask", "--sandbox", "enabled", "--output-format", "stream-json",
-		"--stream-partial-output", "--model", model, "--workspace", dir)
+		"--stream-partial-output", "--model", model, "--workspace", dir, "--", prompt)
 	cmd.Dir = dir
-	cmd.Stdin = strings.NewReader(prompt)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	out, err := cmd.StdoutPipe()
@@ -469,13 +475,11 @@ func failure(err error, details string) string {
 	var exit *exec.ExitError
 	switch {
 	case errors.Is(err, syscall.E2BIG):
-		return "Cursor CLI could not start: its arguments or environment exceed the OS limit. Reduce the shell environment and retry."
+		return "Cursor CLI exceeded the OS limit for arguments and environment. Run /compact or reduce the shell environment and retry, or switch providers."
 	case errors.Is(err, exec.ErrNotFound), errors.Is(err, os.ErrNotExist):
 		return "Cursor CLI not found; install `cursor-agent` or set CURSOR_AGENT_PATH."
 	case strings.Contains(details, "workspace trust"):
 		return "Cursor CLI has not trusted this workspace. Review it in `cursor-agent` before retrying."
-	case strings.Contains(details, "no prompt"), strings.Contains(details, "prompt is required"):
-		return "Cursor CLI did not accept a piped prompt; update cursor-agent or switch providers."
 	case strings.Contains(details, "login"), strings.Contains(details, "unauthorized"), strings.Contains(details, "authentication"):
 		return "Cursor CLI authentication failed; check `cursor-agent status` or run `cursor-agent login`."
 	case strings.Contains(details, "rate limit"), strings.Contains(details, "quota"):

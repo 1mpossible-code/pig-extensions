@@ -28,13 +28,13 @@ fetch Go modules. Override the binary with `make check PIG=/path/to/pig`.
 
 ## Provider limits
 
-- [Cursor CLI](https://cursor.com/docs/cli/reference/parameters): the installed
-  CLI (`2026.12.10-bbb5732`) accepts stdin in `--print` mode when no positional
-  prompt is passed. This was tested directly; it is not listed in CLI help.
-  PiG sends the full serialized transcript without an argv or file handoff.
-  After upgrading Cursor, verify a piped prompt in a trusted workspace. Model
-  context limits still apply. Cursor stays in sandboxed ask mode: use a
-  tool-capable PiG provider for native edits and test commands.
+- [Cursor CLI](https://cursor.com/docs/cli/reference/parameters): PiG uses the
+  positional prompt listed in `cursor-agent --help`. Piped input worked on
+  `2026.12.10-bbb5732`, but no official headless stdin or prompt-file contract
+  was found. PiG refuses serialized transcripts over 112 KiB before launching
+  Cursor, without silently truncating. Run `/compact` or switch providers.
+  Cursor stays in sandboxed ask mode: use a tool-capable PiG provider for
+  native edits and test commands.
 - [Codex CLI JSONL](https://developers.openai.com/codex/noninteractive): search
   requires structured sources, not URLs scraped from the model's summary.
   Unknown events are skipped; quota and failed turns report bounded errors.
