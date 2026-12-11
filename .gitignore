@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.jsonl
+!/pigpen-websearch/port/golden/*.jsonl
+auth.json
+settings.json
+web-search.json
+cursor-model-cache.json
+sessions/
+credentials/
+node_modules/

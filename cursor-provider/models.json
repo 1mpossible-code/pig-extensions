@@ -1,0 +1,340 @@
+{
+  "models": [
+    {
+      "id": "auto",
+      "name": "Auto",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "composer-1.5",
+      "name": "Composer 1.5",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "composer-1",
+      "name": "Composer 1",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "opus-4.6-thinking",
+      "name": "Claude 4.6 Opus (Thinking)",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32000
+    },
+    {
+      "id": "opus-4.6",
+      "name": "Claude 4.6 Opus",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32000
+    },
+    {
+      "id": "opus-4.5-thinking",
+      "name": "Claude 4.5 Opus (Thinking)",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32000
+    },
+    {
+      "id": "opus-4.5",
+      "name": "Claude 4.5 Opus",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32000
+    },
+    {
+      "id": "sonnet-4.6-thinking",
+      "name": "Claude 4.6 Sonnet (Thinking)",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32000
+    },
+    {
+      "id": "sonnet-4.6",
+      "name": "Claude 4.6 Sonnet",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32000
+    },
+    {
+      "id": "sonnet-4.5-thinking",
+      "name": "Claude 4.5 Sonnet (Thinking)",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32000
+    },
+    {
+      "id": "sonnet-4.5",
+      "name": "Claude 4.5 Sonnet",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32000
+    },
+    {
+      "id": "gpt-5.3-codex",
+      "name": "GPT-5.3 Codex",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.3-codex-low",
+      "name": "GPT-5.3 Codex Low",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.3-codex-high",
+      "name": "GPT-5.3 Codex High",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.3-codex-xhigh",
+      "name": "GPT-5.3 Codex Extra High",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.3-codex-fast",
+      "name": "GPT-5.3 Codex Fast",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.3-codex-low-fast",
+      "name": "GPT-5.3 Codex Low Fast",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.3-codex-high-fast",
+      "name": "GPT-5.3 Codex High Fast",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.3-codex-xhigh-fast",
+      "name": "GPT-5.3 Codex Extra High Fast",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2",
+      "name": "GPT-5.2",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-high",
+      "name": "GPT-5.2 High",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-codex",
+      "name": "GPT-5.2 Codex",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-codex-high",
+      "name": "GPT-5.2 Codex High",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-codex-low",
+      "name": "GPT-5.2 Codex Low",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-codex-xhigh",
+      "name": "GPT-5.2 Codex Extra High",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-codex-fast",
+      "name": "GPT-5.2 Codex Fast",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-codex-high-fast",
+      "name": "GPT-5.2 Codex High Fast",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-codex-low-fast",
+      "name": "GPT-5.2 Codex Low Fast",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.2-codex-xhigh-fast",
+      "name": "GPT-5.2 Codex Extra High Fast",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.1-high",
+      "name": "GPT-5.1 High",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.1-codex-max",
+      "name": "GPT-5.1 Codex Max",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.1-codex-max-high",
+      "name": "GPT-5.1 Codex Max High",
+      "reasoning": true,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gpt-5.1-codex-mini",
+      "name": "GPT-5.1 Codex Mini",
+      "reasoning": false,
+      "contextWindow": 200000,
+      "maxTokens": 32768
+    },
+    {
+      "id": "gemini-3-pro",
+      "name": "Gemini 3 Pro",
+      "reasoning": false,
+      "contextWindow": 1000000,
+      "maxTokens": 65536
+    },
+    {
+      "id": "gemini-3-flash",
+      "name": "Gemini 3 Flash",
+      "reasoning": false,
+      "contextWindow": 1000000,
+      "maxTokens": 65536
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "reasoning": false,
+      "contextWindow": 131072,
+      "maxTokens": 32768
+    }
+  ],
+  "aliases": {
+    "claude-sonnet-4-5": {
+      "default": "sonnet-4.5",
+      "minimal": "sonnet-4.5-thinking",
+      "low": "sonnet-4.5-thinking",
+      "medium": "sonnet-4.5-thinking",
+      "high": "sonnet-4.5-thinking",
+      "xhigh": "sonnet-4.5-thinking"
+    },
+    "claude-sonnet-4-6": {
+      "default": "sonnet-4.6",
+      "minimal": "sonnet-4.6-thinking",
+      "low": "sonnet-4.6-thinking",
+      "medium": "sonnet-4.6-thinking",
+      "high": "sonnet-4.6-thinking",
+      "xhigh": "sonnet-4.6-thinking"
+    },
+    "claude-opus-4-5": {
+      "default": "opus-4.5",
+      "minimal": "opus-4.5-thinking",
+      "low": "opus-4.5-thinking",
+      "medium": "opus-4.5-thinking",
+      "high": "opus-4.5-thinking",
+      "xhigh": "opus-4.5-thinking"
+    },
+    "claude-opus-4-6": {
+      "default": "opus-4.6",
+      "minimal": "opus-4.6-thinking",
+      "low": "opus-4.6-thinking",
+      "medium": "opus-4.6-thinking",
+      "high": "opus-4.6-thinking",
+      "xhigh": "opus-4.6-thinking"
+    },
+    "gpt-5.2": {
+      "default": "gpt-5.2",
+      "high": "gpt-5.2-high",
+      "xhigh": "gpt-5.2-high"
+    },
+    "gpt-5.2-codex": {
+      "default": "gpt-5.2-codex",
+      "minimal": "gpt-5.2-codex-low",
+      "low": "gpt-5.2-codex-low",
+      "high": "gpt-5.2-codex-high",
+      "xhigh": "gpt-5.2-codex-xhigh"
+    },
+    "gpt-5.2-codex-fast": {
+      "default": "gpt-5.2-codex-fast",
+      "minimal": "gpt-5.2-codex-low-fast",
+      "low": "gpt-5.2-codex-low-fast",
+      "high": "gpt-5.2-codex-high-fast",
+      "xhigh": "gpt-5.2-codex-xhigh-fast"
+    },
+    "gpt-5.3-codex": {
+      "default": "gpt-5.3-codex",
+      "minimal": "gpt-5.3-codex-low",
+      "low": "gpt-5.3-codex-low",
+      "high": "gpt-5.3-codex-high",
+      "xhigh": "gpt-5.3-codex-xhigh"
+    },
+    "gpt-5.3-codex-fast": {
+      "default": "gpt-5.3-codex-fast",
+      "minimal": "gpt-5.3-codex-low-fast",
+      "low": "gpt-5.3-codex-low-fast",
+      "high": "gpt-5.3-codex-high-fast",
+      "xhigh": "gpt-5.3-codex-xhigh-fast"
+    },
+    "gpt-5.1": {
+      "default": "gpt-5.1-high"
+    },
+    "gpt-5.1-codex-max": {
+      "default": "gpt-5.1-codex-max",
+      "high": "gpt-5.1-codex-max-high",
+      "xhigh": "gpt-5.1-codex-max-high"
+    },
+    "gemini-3-pro-preview": {
+      "default": "gemini-3-pro"
+    },
+    "gemini-3-flash-preview": {
+      "default": "gemini-3-flash"
+    },
+    "grok-code-fast-1": {
+      "default": "grok"
+    }
+  }
+}
